@@ -42,6 +42,7 @@
 [ext_resource type="Texture2D" uid="uid://qrynyf8koypr" path="res://assets/car.png" id="32_qkpxi"]
 [ext_resource type="Texture2D" uid="uid://b8c6gp4g8mj30" path="res://assets/people/chris.png" id="32_ygd8o"]
 [ext_resource type="Texture2D" uid="uid://c46u2n4wbm48g" path="res://assets/people/jason.png" id="33_2s0kr"]
+[ext_resource type="Texture2D" uid="uid://i8ypgq2mdmuh" path="res://assets/people/henri.png" id="33_xaipn"]
 [ext_resource type="Texture2D" uid="uid://bywwow3a73518" path="res://assets/susie.png" id="34_kmb1v"]
 [ext_resource type="Texture2D" uid="uid://diph50jttxw1g" path="res://assets/people/nathan.png" id="34_xaipn"]
 [ext_resource type="Texture2D" uid="uid://ca5piofpwu1su" path="res://assets/kris.png" id="35_fuf3a"]
@@ -131,7 +132,7 @@ shader_parameter/near_distance = 16.0
 shader_parameter/far_distance = 40.0
 shader_parameter/min_alpha = 0.3
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_2s0kr"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ndrjj"]
 resource_local_to_scene = true
 size = Vector2(62, 62)
 
@@ -179,11 +180,11 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_xaipn"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ih3m7"]
 resource_local_to_scene = true
 size = Vector2(62, 62)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ndrjj"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_11yus"]
 resource_local_to_scene = true
 size = Vector2(62, 62)
 
@@ -209,7 +210,7 @@ animations = [{
 "speed": 1.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ih3m7"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b6ruc"]
 resource_local_to_scene = true
 size = Vector2(62, 62)
 
@@ -257,7 +258,7 @@ animations = [{
 "speed": 1.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_11yus"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_155or"]
 resource_local_to_scene = true
 size = Vector2(62, 62)
 
@@ -459,7 +460,7 @@ animations = [{
 "speed": 8.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_b6ruc"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vtx2l"]
 resource_local_to_scene = true
 size = Vector2(62, 62)
 
@@ -633,39 +634,39 @@ animations = [{
 "speed": 2.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_155or"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_63lxy"]
 resource_local_to_scene = true
 size = Vector2(38, 20.5)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_vtx2l"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fjhjs"]
 resource_local_to_scene = true
 size = Vector2(25, 34.5)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_63lxy"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bfu41"]
 resource_local_to_scene = true
 size = Vector2(25, 30.5)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_fjhjs"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r4ag1"]
 resource_local_to_scene = true
 size = Vector2(24.5, 31)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_bfu41"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v0wtd"]
 resource_local_to_scene = true
 size = Vector2(115, 88)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_r4ag1"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sgvw8"]
 resource_local_to_scene = true
 size = Vector2(60, 14)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_v0wtd"]
-resource_local_to_scene = true
-size = Vector2(68, 20)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_sgvw8"]
-resource_local_to_scene = true
-size = Vector2(68, 20)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6nfnn"]
+resource_local_to_scene = true
+size = Vector2(68, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4ue30"]
+resource_local_to_scene = true
+size = Vector2(68, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k42av"]
 resource_local_to_scene = true
 size = Vector2(68, 20)
 
@@ -703,29 +704,21 @@ _data = {
 &"cycle": SubResource("Animation_cycle")
 }
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_4ue30"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gr8w0"]
 resource_local_to_scene = true
 size = Vector2(76, 30)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_k42av"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_673bd"]
 resource_local_to_scene = true
 size = Vector2(61, 30.5)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_gr8w0"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_akjxb"]
 resource_local_to_scene = true
 size = Vector2(42, 25.5)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_673bd"]
-resource_local_to_scene = true
-size = Vector2(42, 30.5)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_akjxb"]
-resource_local_to_scene = true
-size = Vector2(36, 33)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vrx01"]
 resource_local_to_scene = true
-size = Vector2(36, 33)
+size = Vector2(42, 30.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1uevf"]
 resource_local_to_scene = true
@@ -736,6 +729,14 @@ resource_local_to_scene = true
 size = Vector2(36, 33)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_73205"]
+resource_local_to_scene = true
+size = Vector2(36, 33)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0tljd"]
+resource_local_to_scene = true
+size = Vector2(36, 33)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mgpkq"]
 resource_local_to_scene = true
 size = Vector2(62, 33)
 
@@ -865,7 +866,7 @@ _data = {
 &"run": SubResource("Animation_vchkt")
 }
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_0tljd"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xmrkg"]
 resource_local_to_scene = true
 size = Vector2(63, 33)
 
@@ -961,7 +962,7 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_mgpkq"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_wvlrk"]
 resource_local_to_scene = true
 radius = 28.0
 
@@ -1079,7 +1080,7 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_xmrkg"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_engxj"]
 resource_local_to_scene = true
 shader = ExtResource("59_kf5aa")
 shader_parameter/ring_color = Color(0.663, 0.835, 1, 1)
@@ -1108,26 +1109,26 @@ shader_parameter/far_distance = 64.0
 shader_parameter/max_block = 1.0
 shader_parameter/softness = 1.0
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_wvlrk"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_raiwf"]
 resource_local_to_scene = true
 size = Vector2(30, 29)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_engxj"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_roort"]
 resource_local_to_scene = true
 size = Vector2(32, 32)
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_glow"]
 blend_mode = 1
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_raiwf"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gm02q"]
 resource_local_to_scene = true
 size = Vector2(307, 573)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_roort"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_07pt3"]
 resource_local_to_scene = true
 size = Vector2(300, 581)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_gm02q"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_37xlc"]
 resource_local_to_scene = true
 size = Vector2(305, 570)
 
@@ -1212,7 +1213,7 @@ info_name = "ADI Edu Committee"
 
 [node name="CollisionShape2D" parent="Columbia/Columbia Info Areas/ADI" index="0" unique_id=1083559723]
 position = Vector2(0, -1)
-shape = SubResource("RectangleShape2D_2s0kr")
+shape = SubResource("RectangleShape2D_ndrjj")
 
 [node name="EdgeSparksIdle" parent="Columbia/Columbia Info Areas/ADI" index="1" unique_id=1083559732]
 emission_points = PackedVector2Array()
@@ -1242,12 +1243,12 @@ flip_h = true
 
 [node name="TA" parent="Columbia/Columbia Info Areas" unique_id=1889179071 instance=ExtResource("6_tefeu")]
 position = Vector2(569, -99)
-info_text = "I'm currently a TA for both Data Structures in Java and Probability for Engineers, strengthening my own foundations while answering students' questions. I've also been an Summer Student Leader for the SHAPE program, teaching ChemE, Data Structures, and Game Dev to high school students, and have refined my own approach on creating engaging yet educational experiences."
+info_text = "I'm currently a TA for both Data Structures in Java/C and C++ and Probability for Engineers, strengthening my own foundations while answering students' questions. I've also been an Summer Student Leader for the SHAPE program, teaching ChemE, Data Structures, and Game Dev to high school students, and have refined my own approach on creating engaging yet educational experiences."
 info_name = "Teaching"
 
 [node name="CollisionShape2D" parent="Columbia/Columbia Info Areas/TA" index="0" unique_id=1083559723]
 position = Vector2(0, -1)
-shape = SubResource("RectangleShape2D_xaipn")
+shape = SubResource("RectangleShape2D_ih3m7")
 
 [node name="EdgeSparksIdle" parent="Columbia/Columbia Info Areas/TA" index="1" unique_id=1083559732]
 emission_points = PackedVector2Array()
@@ -1273,7 +1274,7 @@ info_text = "I am a Research Assistant at CEAL (Computer-Enabled Abilities Lab),
 info_name = "CEAL Lab"
 
 [node name="CollisionShape2D" parent="Columbia/Columbia Info Areas/Lab" index="0" unique_id=1083559723]
-shape = SubResource("RectangleShape2D_ndrjj")
+shape = SubResource("RectangleShape2D_11yus")
 
 [node name="EdgeSparksIdle" parent="Columbia/Columbia Info Areas/Lab" index="1" unique_id=1083559732]
 emission_points = PackedVector2Array()
@@ -1307,7 +1308,7 @@ info_text = "I am a first clarinet in CUWE (Columbia Uni Wind Ensemble) as well 
 info_name = "Wind Ensemble"
 
 [node name="CollisionShape2D" parent="Columbia/Columbia Info Areas/WE" index="0" unique_id=1083559723]
-shape = SubResource("RectangleShape2D_ih3m7")
+shape = SubResource("RectangleShape2D_b6ruc")
 
 [node name="EdgeSparksIdle" parent="Columbia/Columbia Info Areas/WE" index="1" unique_id=1083559732]
 emission_points = PackedVector2Array()
@@ -1356,7 +1357,7 @@ info_name = "Wushu"
 
 [node name="CollisionShape2D" parent="Columbia/Columbia Info Areas/Wushu" index="0" unique_id=1083559723]
 position = Vector2(-1, 1)
-shape = SubResource("RectangleShape2D_11yus")
+shape = SubResource("RectangleShape2D_155or")
 
 [node name="EdgeSparksIdle" parent="Columbia/Columbia Info Areas/Wushu" index="1" unique_id=1083559732]
 emission_points = PackedVector2Array()
@@ -1406,7 +1407,7 @@ info_text = "I'm the co-chair of Columbia's Game Dev club under Columbia Gaming.
 info_name = "Game Dev"
 
 [node name="CollisionShape2D" parent="Columbia/Columbia Info Areas/Game Dev" index="0" unique_id=1083559723]
-shape = SubResource("RectangleShape2D_b6ruc")
+shape = SubResource("RectangleShape2D_vtx2l")
 
 [node name="EdgeSparksIdle" parent="Columbia/Columbia Info Areas/Game Dev" index="1" unique_id=1083559732]
 emission_points = PackedVector2Array()
@@ -1428,14 +1429,6 @@ scale = Vector2(1.2, 1.2)
 sprite_frames = SubResource("SpriteFrames_tlrmy")
 autoplay = "default"
 frame_progress = 0.18412414
-
-[node name="John" type="AnimatedSprite2D" parent="Columbia/Columbia Info Areas/Game Dev" unique_id=1412017826]
-z_index = 1
-position = Vector2(11.000001, -14.000003)
-scale = Vector2(1.7, 1.7)
-sprite_frames = SubResource("SpriteFrames_6snvl")
-autoplay = "default"
-frame_progress = 0.33035958
 
 [node name="Lionjam" type="Sprite2D" parent="Columbia/Columbia Info Areas/Game Dev" unique_id=820636651]
 z_index = 1
@@ -1484,12 +1477,14 @@ info_name = "Spring 2026"
 
 [node name="Fall26_special" parent="Columbia/Floating Books" unique_id=798268166 instance=ExtResource("18_book")]
 position = Vector2(376, -4)
-info_text = "Hasn't happened yet..."
+info_text = "Intro to Asian American Literature - this has been my favorite class at Columbia thus far. It's a class that has made me a habitual reader, led me to rethink much of my worldview, and the lectures and content were some of the most interesting things I've ever taken in a class. I cannot recommend this class with Prof. Denise Cruz enough. Please, if you need a nontechnical elective, take this course.
+
+None of the other classes are even going to be mentioned here - this class was genuinely life changing enough to deserve this entire semester to itself."
 info_name = "Fall 26 Highlights"
 
 [node name="Fall26" parent="Columbia/Floating Books" unique_id=540498555 instance=ExtResource("18_book")]
 position = Vector2(400, 11)
-info_text = "Plan | Credits: 22
+info_text = "GPA: 4.00 Tentative | Credits: 22
 Discrete Math (4 credits)
 Fundamentals of Comp. Sys. (3 credits)
 Intro to Asian American Literature (3 credits)
@@ -1617,9 +1612,17 @@ offset = Vector2(0, -8)
 [node name="Jason" type="Sprite2D" parent="Columbia" unique_id=819650447]
 z_index = 1
 y_sort_enabled = true
-position = Vector2(623, -34.9925)
+position = Vector2(367.00006, -54.000004)
 scale = Vector2(1.2509379, 1.2509379)
 texture = ExtResource("33_2s0kr")
+offset = Vector2(0, -8)
+
+[node name="Henri" type="Sprite2D" parent="Columbia" unique_id=1067806985]
+z_index = 1
+y_sort_enabled = true
+position = Vector2(591, -36.000004)
+scale = Vector2(1.2509379, 1.2509379)
+texture = ExtResource("33_xaipn")
 offset = Vector2(0, -8)
 
 [node name="Nathan" type="Sprite2D" parent="Columbia" unique_id=515079075]
@@ -1637,6 +1640,14 @@ position = Vector2(282, 55.0075)
 scale = Vector2(1.2509379, 1.2509379)
 texture = ExtResource("35_ndrjj")
 offset = Vector2(0, -8)
+
+[node name="John" type="AnimatedSprite2D" parent="Columbia" unique_id=1412017826]
+z_index = 1
+position = Vector2(541, -24.999998)
+scale = Vector2(1.7, 1.7)
+sprite_frames = SubResource("SpriteFrames_6snvl")
+autoplay = "default"
+frame_progress = 0.33035958
 
 [node name="Contact" type="Node2D" parent="." unique_id=243520510]
 z_index = 1
@@ -1712,7 +1723,7 @@ link = "https://youtube.com/@frankanator"
 
 [node name="CollisionShape2D" parent="Arcade/InfoAreas/Yt" index="0" unique_id=1083559723]
 position = Vector2(7, 0.75)
-shape = SubResource("RectangleShape2D_155or")
+shape = SubResource("RectangleShape2D_63lxy")
 
 [node name="EdgeSparksIdle" parent="Arcade/InfoAreas/Yt" index="1" unique_id=1083559732]
 emission_points = PackedVector2Array()
@@ -1735,7 +1746,7 @@ link = "https://frankanator8.itch.io/farewell-tomorrow"
 
 [node name="CollisionShape2D" parent="Arcade/InfoAreas/FarewellTmrw" index="0" unique_id=1083559723]
 position = Vector2(-0.5, -3.25)
-shape = SubResource("RectangleShape2D_vtx2l")
+shape = SubResource("RectangleShape2D_fjhjs")
 
 [node name="EdgeSparksIdle" parent="Arcade/InfoAreas/FarewellTmrw" index="1" unique_id=1083559732]
 emission_points = PackedVector2Array()
@@ -1758,7 +1769,7 @@ link = "https://frankanator8.itch.io/rotating-squared"
 
 [node name="CollisionShape2D" parent="Arcade/InfoAreas/RotSq" index="0" unique_id=1083559723]
 position = Vector2(-0.5, -5.25)
-shape = SubResource("RectangleShape2D_63lxy")
+shape = SubResource("RectangleShape2D_bfu41")
 
 [node name="EdgeSparksIdle" parent="Arcade/InfoAreas/RotSq" index="1" unique_id=1083559732]
 emission_points = PackedVector2Array()
@@ -1781,7 +1792,7 @@ link = "https://github.com/Frankanator8/hexicast"
 
 [node name="CollisionShape2D" parent="Arcade/InfoAreas/Hexicast" index="0" unique_id=1083559723]
 position = Vector2(4.75, -5)
-shape = SubResource("RectangleShape2D_fjhjs")
+shape = SubResource("RectangleShape2D_r4ag1")
 
 [node name="EdgeSparksIdle" parent="Arcade/InfoAreas/Hexicast" index="1" unique_id=1083559732]
 emission_points = PackedVector2Array()
@@ -1803,7 +1814,7 @@ info_name = "Under Construction"
 
 [node name="CollisionShape2D" parent="Arcade/InfoAreas/Construction!" index="0" unique_id=1083559723]
 position = Vector2(2.5, 6)
-shape = SubResource("RectangleShape2D_bfu41")
+shape = SubResource("RectangleShape2D_v0wtd")
 
 [node name="EdgeSparksIdle" parent="Arcade/InfoAreas/Construction!" index="1" unique_id=1083559732]
 emission_points = PackedVector2Array()
@@ -1847,7 +1858,7 @@ info_name = "Amazon"
 
 [node name="CollisionShape2D" parent="Experiences/Amazon" index="0" unique_id=1083559723]
 position = Vector2(20, -1)
-shape = SubResource("RectangleShape2D_r4ag1")
+shape = SubResource("RectangleShape2D_sgvw8")
 
 [node name="EdgeSparksIdle" parent="Experiences/Amazon" index="1" unique_id=1083559732]
 emission_points = PackedVector2Array()
@@ -1869,7 +1880,7 @@ info_name = "Morgan Stanley"
 
 [node name="CollisionShape2D" parent="Experiences/Morgan Stanley" index="0" unique_id=1083559723]
 position = Vector2(24, 0)
-shape = SubResource("RectangleShape2D_v0wtd")
+shape = SubResource("RectangleShape2D_6nfnn")
 
 [node name="EdgeSparksIdle" parent="Experiences/Morgan Stanley" index="1" unique_id=1083559732]
 emission_points = PackedVector2Array()
@@ -1891,7 +1902,7 @@ info_name = "Point72"
 
 [node name="CollisionShape2D" parent="Experiences/Point72" index="0" unique_id=1083559723]
 position = Vector2(24, 0)
-shape = SubResource("RectangleShape2D_sgvw8")
+shape = SubResource("RectangleShape2D_4ue30")
 
 [node name="EdgeSparksIdle" parent="Experiences/Point72" index="1" unique_id=1083559732]
 emission_points = PackedVector2Array()
@@ -1913,7 +1924,7 @@ info_name = "Ramp"
 
 [node name="CollisionShape2D" parent="Experiences/Ramp" index="0" unique_id=1083559723]
 position = Vector2(24, 0)
-shape = SubResource("RectangleShape2D_6nfnn")
+shape = SubResource("RectangleShape2D_k42av")
 
 [node name="EdgeSparksIdle" parent="Experiences/Ramp" index="1" unique_id=1083559732]
 emission_points = PackedVector2Array()
@@ -1944,7 +1955,7 @@ info_name = "Languages!"
 
 [node name="CollisionShape2D" parent="Fun/Languages" index="0" unique_id=1083559723]
 position = Vector2(28, -1)
-shape = SubResource("RectangleShape2D_4ue30")
+shape = SubResource("RectangleShape2D_gr8w0")
 
 [node name="EdgeSparksIdle" parent="Fun/Languages" index="1" unique_id=1083559732]
 emission_points = PackedVector2Array()
@@ -1989,7 +2000,7 @@ info_name = "Fav Game"
 
 [node name="CollisionShape2D" parent="Fun/Deltarune/Info" index="0" unique_id=1083559723]
 position = Vector2(114.5, -1.25)
-shape = SubResource("RectangleShape2D_k42av")
+shape = SubResource("RectangleShape2D_673bd")
 
 [node name="EdgeSparksIdle" parent="Fun/Deltarune/Info" index="1" unique_id=1083559732]
 emission_points = PackedVector2Array()
@@ -2028,7 +2039,7 @@ info_name = "Fav Show"
 
 [node name="CollisionShape2D" parent="Fun/Steins;Gate/Info" index="0" unique_id=1083559723]
 position = Vector2(105, -5.75)
-shape = SubResource("RectangleShape2D_gr8w0")
+shape = SubResource("RectangleShape2D_akjxb")
 
 [node name="EdgeSparksIdle" parent="Fun/Steins;Gate/Info" index="1" unique_id=1083559732]
 emission_points = PackedVector2Array()
@@ -2057,7 +2068,7 @@ info_name = "Fav Book"
 
 [node name="CollisionShape2D" parent="Fun/1984/Info" index="0" unique_id=1083559723]
 position = Vector2(105, -1.25)
-shape = SubResource("RectangleShape2D_673bd")
+shape = SubResource("RectangleShape2D_vrx01")
 
 [node name="EdgeSparksIdle" parent="Fun/1984/Info" index="1" unique_id=1083559732]
 emission_points = PackedVector2Array()
@@ -2089,7 +2100,7 @@ info_name = "Ado"
 
 [node name="CollisionShape2D" parent="Fun/Music/Ado/Info" index="0" unique_id=1083559723]
 position = Vector2(3, 0)
-shape = SubResource("RectangleShape2D_akjxb")
+shape = SubResource("RectangleShape2D_1uevf")
 
 [node name="EdgeSparksIdle" parent="Fun/Music/Ado/Info" index="1" unique_id=1083559732]
 emission_points = PackedVector2Array()
@@ -2118,7 +2129,7 @@ info_name = "Bruno Mars"
 
 [node name="CollisionShape2D" parent="Fun/Music/Brunomars/Info" index="0" unique_id=1083559723]
 position = Vector2(3, 0)
-shape = SubResource("RectangleShape2D_vrx01")
+shape = SubResource("RectangleShape2D_tc087")
 
 [node name="EdgeSparksIdle" parent="Fun/Music/Brunomars/Info" index="1" unique_id=1083559732]
 emission_points = PackedVector2Array()
@@ -2147,7 +2158,7 @@ info_name = "Toby Fox"
 
 [node name="CollisionShape2D" parent="Fun/Music/Tobyfox/Info" index="0" unique_id=1083559723]
 position = Vector2(3, 0)
-shape = SubResource("RectangleShape2D_1uevf")
+shape = SubResource("RectangleShape2D_73205")
 
 [node name="EdgeSparksIdle" parent="Fun/Music/Tobyfox/Info" index="1" unique_id=1083559732]
 emission_points = PackedVector2Array()
@@ -2176,7 +2187,7 @@ info_name = "KPop"
 
 [node name="CollisionShape2D" parent="Fun/Music/Aespa/Info" index="0" unique_id=1083559723]
 position = Vector2(3, 0)
-shape = SubResource("RectangleShape2D_tc087")
+shape = SubResource("RectangleShape2D_0tljd")
 
 [node name="EdgeSparksIdle" parent="Fun/Music/Aespa/Info" index="1" unique_id=1083559732]
 emission_points = PackedVector2Array()
@@ -2234,7 +2245,7 @@ info_name = "Running!"
 
 [node name="CollisionShape2D" parent="Fun/Runner2" index="0" unique_id=1083559723]
 position = Vector2(101, -7)
-shape = SubResource("RectangleShape2D_73205")
+shape = SubResource("RectangleShape2D_mgpkq")
 
 [node name="EdgeSparksIdle" parent="Fun/Runner2" index="1" unique_id=1083559732]
 emission_points = PackedVector2Array()
@@ -2267,7 +2278,7 @@ info_name = "Subway"
 
 [node name="CollisionShape2D" parent="Fun/Subway" index="0" unique_id=1083559723]
 position = Vector2(108, -6)
-shape = SubResource("RectangleShape2D_0tljd")
+shape = SubResource("RectangleShape2D_xmrkg")
 
 [node name="EdgeSparksIdle" parent="Fun/Subway" index="1" unique_id=1083559732]
 emission_points = PackedVector2Array()
@@ -2300,7 +2311,7 @@ collision_mask = 1
 link_url = "https://blog.hanyangliu.dev"
 
 [node name="CollisionShape2D" parent="Intro/Blog" index="0" unique_id=1689162471]
-shape = SubResource("CircleShape2D_mgpkq")
+shape = SubResource("CircleShape2D_wvlrk")
 
 [node name="Sprite" parent="Intro/Blog" index="1" unique_id=1689162472]
 y_sort_enabled = true
@@ -2373,7 +2384,7 @@ frame_progress = 0.9171081
 
 [node name="Ripples" parent="Intro" unique_id=1586471006 instance=ExtResource("58_rippl")]
 z_index = -1
-material = SubResource("ShaderMaterial_xmrkg")
+material = SubResource("ShaderMaterial_engxj")
 position = Vector2(33, -27)
 texture = ExtResource("59_rplmk")
 
@@ -2402,7 +2413,7 @@ info_name = "About Me"
 
 [node name="CollisionShape2D" parent="Intro/About Me" index="0" unique_id=1083559723]
 position = Vector2(-5, 4.5)
-shape = SubResource("RectangleShape2D_wvlrk")
+shape = SubResource("RectangleShape2D_raiwf")
 
 [node name="EdgeSparksIdle" parent="Intro/About Me" index="1" unique_id=1083559732]
 emission_points = PackedVector2Array()
@@ -2436,7 +2447,7 @@ info_name = "Skills"
 
 [node name="CollisionShape2D" parent="Intro/Skills/InfoArea" index="0" unique_id=1083559723]
 position = Vector2(6, 6)
-shape = SubResource("RectangleShape2D_engxj")
+shape = SubResource("RectangleShape2D_roort")
 
 [node name="EdgeSparksIdle" parent="Intro/Skills/InfoArea" index="1" unique_id=1083559732]
 emission_points = PackedVector2Array()
@@ -2897,7 +2908,7 @@ show_box_size = Vector2(307, 573)
 
 [node name="CollisionShape2D" parent="Quicks/MS_P72/ShowZone" parent_id_path=PackedInt32Array(1563586858, 886734992) index="0" unique_id=835005794]
 position = Vector2(112, 228)
-shape = SubResource("RectangleShape2D_raiwf")
+shape = SubResource("RectangleShape2D_gm02q")
 
 [node name="Amazon" parent="Quicks" unique_id=40935598 node_paths=PackedStringArray("player") instance=ExtResource("80_xaipn")]
 position = Vector2(-286, -51)
@@ -2908,7 +2919,7 @@ show_box_size = Vector2(300, 581)
 
 [node name="CollisionShape2D" parent="Quicks/Amazon/ShowZone" parent_id_path=PackedInt32Array(40935598, 886734992) index="0" unique_id=835005794]
 position = Vector2(14, 31)
-shape = SubResource("RectangleShape2D_roort")
+shape = SubResource("RectangleShape2D_07pt3")
 
 [node name="Ramp" parent="Quicks" unique_id=174945314 node_paths=PackedStringArray("player") instance=ExtResource("80_xaipn")]
 position = Vector2(-335, 94)
@@ -2919,7 +2930,7 @@ show_box_size = Vector2(305, 570)
 
 [node name="CollisionShape2D" parent="Quicks/Ramp/ShowZone" parent_id_path=PackedInt32Array(174945314, 886734992) index="0" unique_id=835005794]
 position = Vector2(65, -97)
-shape = SubResource("RectangleShape2D_gm02q")
+shape = SubResource("RectangleShape2D_37xlc")
 
 [connection signal="timeout" from="Intro/Frank/CursorDelay" to="Intro/Frank" method="_on_cursor_delay_timeout"]
 
