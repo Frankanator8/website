@@ -62,9 +62,11 @@
 [ext_resource type="Texture2D" uid="uid://fq8cpywrwtxx" path="res://assets/hanyangliu.png" id="52_bu4jf"]
 [ext_resource type="Texture2D" uid="uid://dmpytggoifdkv" path="res://assets/people/frank.png" id="53_o7ddy"]
 [ext_resource type="Script" uid="uid://bfr4nk8w2tqy3" path="res://scripts/frank.gd" id="54_frnk1"]
+[ext_resource type="Texture2D" uid="uid://dp3ennhn7pll2" path="res://assets/lynlapid.png" id="54_ndrjj"]
 [ext_resource type="Texture2D" uid="uid://w2cir41w1qjo" path="res://assets/cursor.png" id="55_ids8r"]
 [ext_resource type="PackedScene" uid="uid://bn7n8wv10xcvi" path="res://scenes/description_box.tscn" id="56_dbox1"]
 [ext_resource type="Texture2D" uid="uid://bapujrvhixhbu" path="res://assets/fountain-Sheet.png" id="57_1v6qk"]
+[ext_resource type="Texture2D" uid="uid://cehcwxrijklhj" path="res://assets/keshi.png" id="57_ih3m7"]
 [ext_resource type="PackedScene" path="res://scenes/ripple.tscn" id="58_rippl"]
 [ext_resource type="Script" uid="uid://cwlkfbcv0h7nd" path="res://scripts/day_night_sync.gd" id="59_dnsync"]
 [ext_resource type="Shader" uid="uid://bw2uyvthubgqv" path="res://shaders/ripple.gdshader" id="59_kf5aa"]
@@ -724,11 +726,19 @@ size = Vector2(42, 30.5)
 resource_local_to_scene = true
 size = Vector2(36, 33)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wvlrk"]
+resource_local_to_scene = true
+size = Vector2(36, 33)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tc087"]
 resource_local_to_scene = true
 size = Vector2(36, 33)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_73205"]
+resource_local_to_scene = true
+size = Vector2(36, 33)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_engxj"]
 resource_local_to_scene = true
 size = Vector2(36, 33)
 
@@ -2099,7 +2109,7 @@ info_text = "My favorite Japanese artist is Ado. I love her vocals (and the fact
 info_name = "Ado"
 
 [node name="CollisionShape2D" parent="Fun/Music/Ado/Info" index="0" unique_id=1083559723]
-position = Vector2(3, 0)
+position = Vector2(3, -3)
 shape = SubResource("RectangleShape2D_1uevf")
 
 [node name="EdgeSparksIdle" parent="Fun/Music/Ado/Info" index="1" unique_id=1083559732]
@@ -2115,6 +2125,35 @@ emission_colors = PackedColorArray()
 [node name="Pulse" parent="Fun/Music/Ado/Info" index="4" unique_id=1083559734]
 autoplay = &"pulse"
 
+[node name="Lyn Lapid" type="Sprite2D" parent="Fun/Music" unique_id=621757372]
+z_index = 1
+y_sort_enabled = true
+position = Vector2(523, 149)
+texture = ExtResource("54_ndrjj")
+offset = Vector2(0, -8)
+
+[node name="Info" parent="Fun/Music/Lyn Lapid" unique_id=200214245 instance=ExtResource("6_tefeu")]
+position = Vector2(-10, -6)
+info_text = "This year I fell in love with a lot of Lyn Lapid's music. It's very much music that evokes emotions for me, and I think her vocals really suit the style of music she makes. Some of my favorite songs are poster boy, pick your brain, east side, july, and back up plan."
+info_name = "Lyn Lapid"
+
+[node name="CollisionShape2D" parent="Fun/Music/Lyn Lapid/Info" index="0" unique_id=1083559723]
+position = Vector2(3, -2)
+shape = SubResource("RectangleShape2D_wvlrk")
+
+[node name="EdgeSparksIdle" parent="Fun/Music/Lyn Lapid/Info" index="1" unique_id=1083559732]
+emission_points = PackedVector2Array()
+emission_normals = PackedVector2Array()
+emission_colors = PackedColorArray()
+
+[node name="EdgeSparksActive" parent="Fun/Music/Lyn Lapid/Info" index="2" unique_id=1083559733]
+emission_points = PackedVector2Array()
+emission_normals = PackedVector2Array()
+emission_colors = PackedColorArray()
+
+[node name="Pulse" parent="Fun/Music/Lyn Lapid/Info" index="4" unique_id=1083559734]
+autoplay = &"pulse"
+
 [node name="Brunomars" type="Sprite2D" parent="Fun/Music" unique_id=1249643727]
 z_index = 1
 y_sort_enabled = true
@@ -2128,7 +2167,7 @@ info_text = "I listen to American pop occasionally, and I have to say my favorit
 info_name = "Bruno Mars"
 
 [node name="CollisionShape2D" parent="Fun/Music/Brunomars/Info" index="0" unique_id=1083559723]
-position = Vector2(3, 0)
+position = Vector2(3, 4)
 shape = SubResource("RectangleShape2D_tc087")
 
 [node name="EdgeSparksIdle" parent="Fun/Music/Brunomars/Info" index="1" unique_id=1083559732]
@@ -2147,7 +2186,7 @@ autoplay = &"pulse"
 [node name="Tobyfox" type="Sprite2D" parent="Fun/Music" unique_id=11155437]
 z_index = 1
 y_sort_enabled = true
-position = Vector2(455, 177)
+position = Vector2(456, 151)
 texture = ExtResource("42_vchkt")
 offset = Vector2(0, -8)
 
@@ -2171,6 +2210,35 @@ emission_normals = PackedVector2Array()
 emission_colors = PackedColorArray()
 
 [node name="Pulse" parent="Fun/Music/Tobyfox/Info" index="4" unique_id=1083559734]
+autoplay = &"pulse"
+
+[node name="Keshi" type="Sprite2D" parent="Fun/Music" unique_id=1327510979]
+z_index = 1
+y_sort_enabled = true
+position = Vector2(456, 187)
+texture = ExtResource("57_ih3m7")
+offset = Vector2(0, -8)
+
+[node name="Info" parent="Fun/Music/Keshi" unique_id=1091959829 instance=ExtResource("6_tefeu")]
+position = Vector2(2, -6)
+info_text = "keshi is also a recent find. I like his style - both his lofi/old keshi stuff as well as Requiem, which I was a huge fan of. Some of my favorite songs are 2 soon, WANTCHU, and Euphoria."
+info_name = "keshi"
+
+[node name="CollisionShape2D" parent="Fun/Music/Keshi/Info" index="0" unique_id=1083559723]
+position = Vector2(3, 0)
+shape = SubResource("RectangleShape2D_engxj")
+
+[node name="EdgeSparksIdle" parent="Fun/Music/Keshi/Info" index="1" unique_id=1083559732]
+emission_points = PackedVector2Array()
+emission_normals = PackedVector2Array()
+emission_colors = PackedColorArray()
+
+[node name="EdgeSparksActive" parent="Fun/Music/Keshi/Info" index="2" unique_id=1083559733]
+emission_points = PackedVector2Array()
+emission_normals = PackedVector2Array()
+emission_colors = PackedColorArray()
+
+[node name="Pulse" parent="Fun/Music/Keshi/Info" index="4" unique_id=1083559734]
 autoplay = &"pulse"
 
 [node name="Aespa" type="Sprite2D" parent="Fun/Music" unique_id=718912781]
@@ -2954,8 +3022,10 @@ shape = SubResource("RectangleShape2D_37xlc")
 [editable path="Fun/Steins;Gate/Info"]
 [editable path="Fun/1984/Info"]
 [editable path="Fun/Music/Ado/Info"]
+[editable path="Fun/Music/Lyn Lapid/Info"]
 [editable path="Fun/Music/Brunomars/Info"]
 [editable path="Fun/Music/Tobyfox/Info"]
+[editable path="Fun/Music/Keshi/Info"]
 [editable path="Fun/Music/Aespa/Info"]
 [editable path="Fun/Runner2"]
 [editable path="Fun/Subway"]
