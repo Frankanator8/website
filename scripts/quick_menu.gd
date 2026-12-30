@@ -1,0 +1,244 @@
+extends CanvasLayer
+
+# Bottom-right "Quick Travel" menu. It reads the TeleportPoints living under
+# `quicks` and paints them as a collapsible tree, using each point's
+# quick_menu_parent export to work out the nesting. Clicking a row warps the
+# player straight to that point.
+
+@export var quicks: Node
+@export var player: Node2D
+
+const MARGIN := 24.0
+const INDENT := 18.0
+const TITLE := "QUICK TRAVEL"
+const FONT_PATH := "res://assets/font/Jersey25-Regular.ttf"
+
+var _font: Font
+var _menu: PanelContainer
+var _list: VBoxContainer
+var _collapse_button: Button
+
+var _points: Array[Node] = []
+var _parent_of: Dictionary = {}   # point -> parent point (or null)
+var _children_of: Dictionary = {} # point -> [direct children]
+
+func _ready() -> void:
+	if player == null:
+		player = get_tree().get_first_node_in_group("player") as Node2D
+	if quicks == null:
+		quicks = get_tree().current_scene.get_node_or_null("Quicks")
+	_font = load(FONT_PATH) as Font
+	_collect()
+	_build_menu()
+	# Font metrics can settle a frame late on web; re-pin the panel once.
+	await get_tree().process_frame
+	if is_instance_valid(_menu):
+		_pin_bottom_right()
+
+func _quicks() -> Array[Node]:
+	var out: Array[Node] = []
+	if quicks == null:
+		return out
+	for child in quicks.get_children():
+		if child is Node2D and child.has_method("reveal"):
+			out.append(child)
+	return out
+
+func _collect() -> void:
+	_points.clear()
+	_parent_of.clear()
+	_children_of.clear()
+	_points = _quicks()
+	for point in _points:
+		_children_of[point] = []
+	for point in _points:
+		var parent := _resolve_parent(point)
+		_parent_of[point] = parent
+		if parent != null and _children_of.has(parent):
+			_children_of[parent].append(point)
+
+func _resolve_parent(point: Node) -> Node:
+	var path: NodePath = point.get("quick_menu_parent") as NodePath
+	if path == null or path.is_empty():
+		return null
+	return point.get_node_or_null(path) as Node
+
+func _roots() -> Array[Node]:
+	var roots: Array[Node] = []
+	for point in _points:
+		var parent: Node = _parent_of[point]
+		if parent == null or not _points.has(parent):
+			roots.append(point)
+	return roots
+
+func _build_menu() -> void:
+	_menu = PanelContainer.new()
+	_menu.name = "Menu"
+	_menu.mouse_filter = Control.MOUSE_FILTER_STOP
+	_menu.add_theme_stylebox_override("panel", _make_panel_style())
+	add_child(_menu)
+
+	var outer := VBoxContainer.new()
+	outer.add_theme_constant_override("separation", 8)
+	_menu.add_child(outer)
+
+	var header := HBoxContainer.new()
+	outer.add_child(header)
+
+	var title := Label.new()
+	title.text = TITLE
+	title.add_theme_font_override("font", _font)
+	title.add_theme_font_size_override("font_size", 28)
+	title.add_theme_color_override("font_color", Color.WHITE)
+	title.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+	title.add_theme_constant_override("outline_size", 8)
+	header.add_child(title)
+
+	_collapse_button = Button.new()
+	_collapse_button.text = "–"
+	_collapse_button.flat = true
+	_collapse_button.toggle_mode = true
+	_collapse_button.button_pressed = true
+	_collapse_button.focus_mode = Control.FOCUS_NONE
+	_collapse_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_collapse_button.alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_collapse_button.add_theme_font_override("font", _font)
+	_collapse_button.add_theme_font_size_override("font_size", 22)
+	_style_button(_collapse_button)
+	_collapse_button.toggled.connect(_on_list_toggled)
+	header.add_child(_collapse_button)
+
+	_list = VBoxContainer.new()
+	_list.add_theme_constant_override("separation", 4)
+	outer.add_child(_list)
+
+	for point in _roots():
+		_add_point(point, 0, _list)
+
+	_pin_bottom_right()
+
+func _add_point(point: Node, depth: int, into: VBoxContainer) -> void:
+	var children: Array = _children_of[point]
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 4)
+
+	var indent := Control.new()
+	indent.custom_minimum_size = Vector2(INDENT * depth, 0)
+	indent.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(indent)
+
+	var has_children: bool = not children.is_empty()
+	var toggle: Button = null
+	if has_children:
+		toggle = Button.new()
+		toggle.text = "▾"
+		toggle.flat = true
+		toggle.toggle_mode = true
+		toggle.button_pressed = true
+		toggle.focus_mode = Control.FOCUS_NONE
+		toggle.custom_minimum_size = Vector2(24, 0)
+		toggle.add_theme_font_override("font", _font)
+		toggle.add_theme_font_size_override("font_size", 18)
+		_style_button(toggle)
+		row.add_child(toggle)
+
+	var label := str(point.get("point_name"))
+	if label.is_empty():
+		label = point.name
+
+	var button := Button.new()
+	button.text = label
+	button.custom_minimum_size.x = 180.0
+	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	button.flat = true
+	button.focus_mode = Control.FOCUS_NONE
+	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	button.add_theme_font_override("font", _font)
+	button.add_theme_font_size_override("font_size", 20)
+	button.pressed.connect(_teleport_to.bind(point))
+	_style_button(button)
+	row.add_child(button)
+
+	into.add_child(row)
+
+	if has_children:
+		var children_box := VBoxContainer.new()
+		children_box.add_theme_constant_override("separation", 4)
+		into.add_child(children_box)
+		toggle.toggled.connect(func(on: bool): children_box.visible = on)
+		for child in children:
+			_add_point(child, depth + 1, children_box)
+
+func _teleport_to(point: Node) -> void:
+	var goal := point as Node2D
+	if player == null or not is_instance_valid(goal):
+		return
+
+	var place := func() -> void:
+		player.global_position = goal.global_position
+		if player.has_method("stop_moving"):
+			player.stop_moving()
+
+	var visual := player.get_node_or_null("Person") as Node2D
+	if visual == null:
+		place.call()
+		return
+
+	# Squash, hop, then spring back - same trick as the edge arrows.
+	var visual_scale := visual.scale
+	var tw := create_tween()
+	tw.tween_property(visual, "scale", visual_scale * 0.3, 0.12)
+	tw.tween_callback(place)
+	tw.tween_property(visual, "scale", visual_scale, 0.2) \
+		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+func _on_list_toggled(on: bool) -> void:
+	_list.visible = on
+	_collapse_button.text = "–" if on else "+"
+
+func _pin_bottom_right() -> void:
+	# Bottom-right corner, growing up and left as rows are added.
+	_menu.anchor_left = 1.0
+	_menu.anchor_top = 1.0
+	_menu.anchor_right = 1.0
+	_menu.anchor_bottom = 1.0
+	_menu.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	_menu.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	var size := _menu.get_combined_minimum_size()
+	_menu.offset_left = -size.x - MARGIN
+	_menu.offset_top = -size.y - MARGIN
+	_menu.offset_right = -MARGIN
+	_menu.offset_bottom = -MARGIN
+
+func _make_panel_style() -> StyleBoxFlat:
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.09, 0.09, 0.11, 0.78)
+	sb.border_color = Color(1, 1, 1, 0.35)
+	sb.set_border_width_all(2)
+	sb.set_corner_radius_all(10)
+	sb.content_margin_left = 14.0
+	sb.content_margin_right = 14.0
+	sb.content_margin_top = 10.0
+	sb.content_margin_bottom = 12.0
+	return sb
+
+func _style_button(btn: Button) -> void:
+	btn.add_theme_color_override("font_color", Color(1, 1, 1, 0.92))
+	btn.add_theme_color_override("font_hover_color", Color.WHITE)
+	btn.add_theme_color_override("font_pressed_color", Color.WHITE)
+	btn.add_theme_color_override("font_focus_color", Color.WHITE)
+
+	var normal := StyleBoxFlat.new()
+	normal.bg_color = Color(0, 0, 0, 0)
+	var hover := StyleBoxFlat.new()
+	hover.bg_color = Color(1, 1, 1, 0.12)
+	hover.set_corner_radius_all(6)
+	var pressed := StyleBoxFlat.new()
+	pressed.bg_color = Color(1, 1, 1, 0.22)
+	pressed.set_corner_radius_all(6)
+
+	btn.add_theme_stylebox_override("normal", normal)
+	btn.add_theme_stylebox_override("hover", hover)
+	btn.add_theme_stylebox_override("pressed", pressed)
+	btn.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
