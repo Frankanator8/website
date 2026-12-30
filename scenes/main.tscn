@@ -3040,7 +3040,7 @@ position = Vector2(65, -97)
 shape = SubResource("RectangleShape2D_f5chs")
 
 [node name="Clubs" parent="Quicks" unique_id=142904334 node_paths=PackedStringArray("player") instance=ExtResource("80_xaipn")]
-position = Vector2(497, -136)
+position = Vector2(492, -223)
 player = NodePath("../../Player")
 point_name = "Clubs"
 arrow_color = Color(0, 0.9666667, 1, 1)

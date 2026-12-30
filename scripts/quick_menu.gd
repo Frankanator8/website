@@ -93,9 +93,7 @@ func _build_menu() -> void:
 	title.text = TITLE
 	title.add_theme_font_override("font", _font)
 	title.add_theme_font_size_override("font_size", 28)
-	title.add_theme_color_override("font_color", Color.WHITE)
-	title.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
-	title.add_theme_constant_override("outline_size", 8)
+	title.add_theme_color_override("font_color", Color(0, 0, 0, 1))
 	title.mouse_filter = Control.MOUSE_FILTER_STOP
 	title.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	title.gui_input.connect(_on_header_pressed)
@@ -149,6 +147,12 @@ func _add_point(point: Node, depth: int, into: VBoxContainer) -> void:
 		toggle.add_theme_font_size_override("font_size", 18)
 		_style_button(toggle)
 		row.add_child(toggle)
+	else:
+		# Leaves have no toggle, so hold its width so rows line up.
+		var gap := Control.new()
+		gap.custom_minimum_size = Vector2(24, 0)
+		gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		row.add_child(gap)
 
 	var label := str(point.get("point_name"))
 	if label.is_empty():
@@ -248,31 +252,33 @@ func _pin_bottom_right() -> void:
 	_menu.offset_left = _menu.offset_right - size.x
 	_menu.offset_top = _menu.offset_bottom - size.y
 
-func _make_panel_style() -> StyleBoxFlat:
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.09, 0.09, 0.11, 0.78)
-	sb.border_color = Color(1, 1, 1, 0.35)
-	sb.set_border_width_all(2)
-	sb.set_corner_radius_all(10)
-	sb.content_margin_left = 14.0
-	sb.content_margin_right = 14.0
-	sb.content_margin_top = 10.0
-	sb.content_margin_bottom = 12.0
+func _make_panel_style() -> StyleBoxTexture:
+	# Same light-blue box asset the dialogue/tooltip panels use.
+	var sb := StyleBoxTexture.new()
+	sb.texture = load("res://assets/dialogue.png") as Texture2D
+	sb.texture_margin_left = 22.0
+	sb.texture_margin_top = 22.0
+	sb.texture_margin_right = 22.0
+	sb.texture_margin_bottom = 22.0
+	sb.content_margin_left = 30.0
+	sb.content_margin_top = 26.0
+	sb.content_margin_right = 30.0
+	sb.content_margin_bottom = 30.0
 	return sb
 
 func _style_button(btn: Button) -> void:
-	btn.add_theme_color_override("font_color", Color(1, 1, 1, 0.92))
-	btn.add_theme_color_override("font_hover_color", Color.WHITE)
-	btn.add_theme_color_override("font_pressed_color", Color.WHITE)
-	btn.add_theme_color_override("font_focus_color", Color.WHITE)
+	btn.add_theme_color_override("font_color", Color(0, 0, 0, 1))
+	btn.add_theme_color_override("font_hover_color", Color("#3b82f6"))
+	btn.add_theme_color_override("font_pressed_color", Color("#3b82f6"))
+	btn.add_theme_color_override("font_focus_color", Color("#3b82f6"))
 
 	var normal := StyleBoxFlat.new()
 	normal.bg_color = Color(0, 0, 0, 0)
 	var hover := StyleBoxFlat.new()
-	hover.bg_color = Color(1, 1, 1, 0.12)
+	hover.bg_color = Color(0.12, 0.2, 0.4, 0.1)
 	hover.set_corner_radius_all(6)
 	var pressed := StyleBoxFlat.new()
-	pressed.bg_color = Color(1, 1, 1, 0.22)
+	pressed.bg_color = Color(0.12, 0.2, 0.4, 0.18)
 	pressed.set_corner_radius_all(6)
 
 	btn.add_theme_stylebox_override("normal", normal)
