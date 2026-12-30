@@ -15,6 +15,8 @@ extends Node2D
 @export var always_show: bool = false: set = set_always_show
 # Convenience for typing a size - the CollisionShape2D is the real box
 @export var show_box_size: Vector2 = Vector2(900, 600): set = set_show_box_size
+# Quick menu: nest this point under another sibling point. Empty = top level.
+@export var quick_menu_parent: NodePath = NodePath()
 
 @onready var zone: Area2D = $ShowZone
 @onready var zone_shape: CollisionShape2D = $ShowZone/CollisionShape2D

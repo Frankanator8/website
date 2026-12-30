@@ -80,6 +80,8 @@ texture = ExtResource("8_j554x")
 0:1/0 = 0
 1:1/0 = 0
 2:1/0 = 0
+3:0/0 = 0
+3:1/0 = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xfk32"]
 texture = ExtResource("9_itqqf")
