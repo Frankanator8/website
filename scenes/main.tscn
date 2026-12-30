@@ -1147,6 +1147,14 @@ size = Vector2(300, 581)
 resource_local_to_scene = true
 size = Vector2(305, 570)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_07pt3"]
+resource_local_to_scene = true
+size = Vector2(592, 382)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_37xlc"]
+resource_local_to_scene = true
+size = Vector2(592, 382)
+
 [node name="Root" type="Node2D" unique_id=424931416]
 y_sort_enabled = true
 
@@ -2965,34 +2973,34 @@ position = Vector2(266, -241)
 
 [node name="Quicks" type="Node2D" parent="." unique_id=480370808]
 
-[node name="Education" parent="Quicks" unique_id=1758289503 node_paths=PackedStringArray("player") instance=ExtResource("80_xaipn")]
-position = Vector2(489, -50)
-player = NodePath("../../Player")
-point_name = "Education"
-always_show = true
-
-[node name="Fun" parent="Quicks" unique_id=1669873331 node_paths=PackedStringArray("player") instance=ExtResource("80_xaipn")]
-position = Vector2(495, 232)
-player = NodePath("../../Player")
-point_name = "Fun Stuff"
-always_show = true
-
-[node name="Games" parent="Quicks" unique_id=2040622068 node_paths=PackedStringArray("player") instance=ExtResource("80_xaipn")]
-position = Vector2(35, 135)
-player = NodePath("../../Player")
-point_name = "Games"
-always_show = true
-
 [node name="About Me" parent="Quicks" unique_id=278742536 node_paths=PackedStringArray("player") instance=ExtResource("80_xaipn")]
 position = Vector2(35, -96)
 player = NodePath("../../Player")
 point_name = "About Me"
 always_show = true
 
+[node name="Education" parent="Quicks" unique_id=1758289503 node_paths=PackedStringArray("player") instance=ExtResource("80_xaipn")]
+position = Vector2(489, -50)
+player = NodePath("../../Player")
+point_name = "Education"
+always_show = true
+
 [node name="Proj + Exp" parent="Quicks" unique_id=907260789 node_paths=PackedStringArray("player") instance=ExtResource("80_xaipn")]
 position = Vector2(-399, -25)
 player = NodePath("../../Player")
 point_name = "Projects & Experiences"
+always_show = true
+
+[node name="Games" parent="Quicks" unique_id=2040622068 node_paths=PackedStringArray("player") instance=ExtResource("80_xaipn")]
+position = Vector2(35, 135)
+player = NodePath("../../Player")
+point_name = "Games I've Made"
+always_show = true
+
+[node name="Fun" parent="Quicks" unique_id=1669873331 node_paths=PackedStringArray("player") instance=ExtResource("80_xaipn")]
+position = Vector2(495, 232)
+player = NodePath("../../Player")
+point_name = "Fun Stuff"
 always_show = true
 
 [node name="MS_P72" parent="Quicks" unique_id=1563586858 node_paths=PackedStringArray("player") instance=ExtResource("80_xaipn")]
@@ -3030,6 +3038,32 @@ quick_menu_parent = NodePath("../Proj + Exp")
 [node name="CollisionShape2D" parent="Quicks/Ramp/ShowZone" parent_id_path=PackedInt32Array(174945314, 886734992) index="0" unique_id=835005794]
 position = Vector2(65, -97)
 shape = SubResource("RectangleShape2D_f5chs")
+
+[node name="Clubs" parent="Quicks" unique_id=142904334 node_paths=PackedStringArray("player") instance=ExtResource("80_xaipn")]
+position = Vector2(497, -136)
+player = NodePath("../../Player")
+point_name = "Clubs"
+arrow_color = Color(0, 0.9666667, 1, 1)
+quick_menu_parent = NodePath("../Education")
+
+[node name="CollisionShape2D" parent="Quicks/Clubs/ShowZone" parent_id_path=PackedInt32Array(142904334, 886734992) index="0" unique_id=835005794]
+position = Vector2(-11, 26)
+shape = SubResource("RectangleShape2D_07pt3")
+
+[node name="Classes" parent="Quicks" unique_id=232224444 node_paths=PackedStringArray("player") instance=ExtResource("80_xaipn")]
+position = Vector2(493, 39)
+player = NodePath("../../Player")
+point_name = "Classes"
+arrow_color = Color(0, 0.9666667, 1, 1)
+show_box_size = Vector2(592, 382)
+quick_menu_parent = NodePath("../Education")
+
+[node name="ShowZone" parent="Quicks/Classes" index="0" unique_id=886734992]
+position = Vector2(-830, 59)
+
+[node name="CollisionShape2D" parent="Quicks/Classes/ShowZone" index="0" unique_id=835005794]
+position = Vector2(823, -202)
+shape = SubResource("RectangleShape2D_37xlc")
 
 [node name="QuickMenu" type="CanvasLayer" parent="." unique_id=1095124528 node_paths=PackedStringArray("quicks", "player")]
 layer = 12
@@ -3080,3 +3114,5 @@ player = NodePath("../Player")
 [editable path="Quicks/MS_P72"]
 [editable path="Quicks/Amazon"]
 [editable path="Quicks/Ramp"]
+[editable path="Quicks/Clubs"]
+[editable path="Quicks/Classes"]

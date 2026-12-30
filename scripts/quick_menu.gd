@@ -30,6 +30,10 @@ func _ready() -> void:
 	_font = load(FONT_PATH) as Font
 	_collect()
 	_build_menu()
+	# Portrait phones turn the camera 90 degrees so the world stays landscape.
+	# A plain CanvasLayer ignores that, so this menu has to turn with it.
+	get_viewport().size_changed.connect(_match_screen)
+	_match_screen()
 	# Font metrics can settle a frame late on web; re-pin the panel once.
 	await get_tree().process_frame
 	if is_instance_valid(_menu):
@@ -92,13 +96,16 @@ func _build_menu() -> void:
 	title.add_theme_color_override("font_color", Color.WHITE)
 	title.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
 	title.add_theme_constant_override("outline_size", 8)
+	title.mouse_filter = Control.MOUSE_FILTER_STOP
+	title.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	title.gui_input.connect(_on_header_pressed)
 	header.add_child(title)
 
 	_collapse_button = Button.new()
-	_collapse_button.text = "–"
+	_collapse_button.text = "+"
 	_collapse_button.flat = true
 	_collapse_button.toggle_mode = true
-	_collapse_button.button_pressed = true
+	_collapse_button.button_pressed = false
 	_collapse_button.focus_mode = Control.FOCUS_NONE
 	_collapse_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_collapse_button.alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -110,6 +117,7 @@ func _build_menu() -> void:
 
 	_list = VBoxContainer.new()
 	_list.add_theme_constant_override("separation", 4)
+	_list.visible = false
 	outer.add_child(_list)
 
 	for point in _roots():
@@ -197,19 +205,48 @@ func _on_list_toggled(on: bool) -> void:
 	_list.visible = on
 	_collapse_button.text = "–" if on else "+"
 
+func _on_header_pressed(event: InputEvent) -> void:
+	if event is InputEventMouseButton:
+		var mb := event as InputEventMouseButton
+		if mb.button_index == MOUSE_BUTTON_LEFT and mb.pressed:
+			_collapse_button.button_pressed = not _collapse_button.button_pressed
+
+# Portrait phones turn the camera 90 degrees, so the layer rotates to follow and
+# layout uses the swapped (landscape) axes.
+func _layout_size() -> Vector2:
+	var view := get_viewport().get_visible_rect().size
+	if view.y > view.x:
+		return Vector2(view.y, view.x)
+	return view
+
+func _match_screen() -> void:
+	var view: Vector2 = get_viewport().get_visible_rect().size
+	if view.y > view.x:
+		transform = Transform2D(-PI / 2.0, Vector2(0.0, view.y))
+	else:
+		transform = Transform2D()
+	if is_instance_valid(_menu):
+		_pin_bottom_right()
+
 func _pin_bottom_right() -> void:
-	# Bottom-right corner, growing up and left as rows are added.
+	# Bottom-right corner of the gameplay area. Anchors sit at the viewport's
+	# bottom-right, and GROW_BEGIN keeps that corner pinned as the panel resizes,
+	# so an opened list grows up and left instead of off the bottom edge. Portrait
+	# phones rotate the layer, so offsets are measured in the swapped layout space.
 	_menu.anchor_left = 1.0
 	_menu.anchor_top = 1.0
 	_menu.anchor_right = 1.0
 	_menu.anchor_bottom = 1.0
 	_menu.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	_menu.grow_vertical = Control.GROW_DIRECTION_BEGIN
+
+	var view := get_viewport().get_visible_rect().size
+	var layout := _layout_size()
 	var size := _menu.get_combined_minimum_size()
-	_menu.offset_left = -size.x - MARGIN
-	_menu.offset_top = -size.y - MARGIN
-	_menu.offset_right = -MARGIN
-	_menu.offset_bottom = -MARGIN
+	_menu.offset_right = layout.x - MARGIN - view.x
+	_menu.offset_bottom = layout.y - MARGIN - view.y
+	_menu.offset_left = _menu.offset_right - size.x
+	_menu.offset_top = _menu.offset_bottom - size.y
 
 func _make_panel_style() -> StyleBoxFlat:
 	var sb := StyleBoxFlat.new()
